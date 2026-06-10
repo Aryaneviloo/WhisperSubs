@@ -34,8 +34,8 @@ async def test_refine_node_skips_llm_when_no_repair(monkeypatch):
     llm = AsyncMock()
 
     monkeypatch.setattr(
-           "backend.translation_graph._refine_llm",
-            llm,
+        "backend.translation_graph._refine_llm",
+        llm,
     )
 
     state = {
@@ -44,7 +44,7 @@ async def test_refine_node_skips_llm_when_no_repair(monkeypatch):
         "logprobs": None,
         "confidence": None,
         "refinement_low_threshold": 0.55,
-        "refinement_high_risk_threshold":0.8,
+        "refinement_high_risk_threshold": 0.8,
         "correction_aggressiveness": "medium",
     }
 
@@ -66,8 +66,8 @@ async def test_translate_node_returns_translation(monkeypatch):
 
     chain = MagicMock()
     chain.with_retry.return_value = chain
-    chain.ainvoke = AsyncMock (
-    return_value=FakeResult()
+    chain.ainvoke = AsyncMock(
+        return_value=FakeResult()
 )
 
     prompt = MagicMock()
@@ -141,3 +141,5 @@ async def test_glossary_check_node_returns_repaired_translation(monkeypatch):
     }
 
     fake.assert_awaited_once()
+
+    

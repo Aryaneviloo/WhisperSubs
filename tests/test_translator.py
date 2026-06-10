@@ -14,8 +14,10 @@ def make_session():
         "summary": "",
         "glossary": {},
         "recent_pairs": [],
+        "covered_up_to": 0,
+        "target_language": "",
+        "_updating": False,
     }
-
 
 async def run_process(monkeypatch, events):
 
@@ -147,3 +149,5 @@ async def test_process_stream_prefers_glossary_translation(monkeypatch):
         "type": "translation_delta",
         "delta": "Helo",
     })
+
+    
